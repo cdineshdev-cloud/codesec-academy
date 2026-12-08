@@ -29,16 +29,49 @@
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+      /* Neon Cyber Theme */
+    body {
+      background-color: #030712;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 40%),
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+    }
+    .neon-card {
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.16), 0 8px 30px -12px rgba(6, 182, 212, 0.2);
+    }
+    .neon-card:hover {
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 24px -4px rgba(34, 211, 238, 0.35), 0 0 40px -12px rgba(168, 85, 247, 0.3);
+    }
+    .neon-btn {
+      box-shadow: 0 0 18px -2px rgba(34, 211, 238, 0.55);
+    }
+    .neon-btn:hover {
+      box-shadow: 0 0 26px 0px rgba(34, 211, 238, 0.8);
+    }
+    .neon-text {
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+    }
+    .neon-border-rose {
+      box-shadow: 0 0 22px -8px rgba(244, 63, 94, 0.35);
+    }
+    .neon-border-emerald {
+      box-shadow: 0 0 22px -8px rgba(16, 185, 129, 0.35);
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-cyan-500/25 bg-slate-950/85 backdrop-blur-xl shadow-[0_4px_30px_rgba(6,182,212,0.12)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.5)] shrink-0">
             <i data-lucide="shield" class="w-5 h-5 text-white"></i>
           </div>
           <div class="hidden sm:block truncate">
@@ -106,14 +139,14 @@
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               <span>0 Knowledge to Cybersecurity Master</span>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300 neon-text leading-tight">
               Learn Programming &amp; Cybersecurity Together — Visually
             </h1>
             <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed max-w-2xl">
               Starting from absolute zero? Every lesson begins with a simple real-world analogy, interactive visual diagrams, a multi-language code switcher, and separate <span class="text-rose-300 font-semibold">Offensive</span> &amp; <span class="text-emerald-300 font-semibold">Defensive</span> security breakdowns.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-3">
-              <button id="startFromZeroBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition-all">
+              <button id="startFromZeroBtn" class="neon-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-sm font-semibold text-white transition-all">
                 <i data-lucide="play" class="w-4 h-4"></i>
                 <span>Start From Zero (Lesson 1)</span>
               </button>
@@ -188,6 +221,16 @@
         </div>
       </div>
 
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <span class="text-xs text-slate-400">Choose how to explore this topic:</span>
+        <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button id="topicModeGridBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors">Cards</button>
+          <button id="topicModeMapBtn" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors">Interactive Mindmap</button>
+        </div>
+      </div>
+      <div id="topicMindmapWrap" class="hidden mb-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 overflow-x-auto">
+        <div id="topicMindmapSvg"></div>
+      </div>
       <div id="subtopicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
@@ -312,7 +355,7 @@
       <!-- 4 & 5. Separate Offensive & Defensive Security Panels -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- Offensive (Red Team) -->
-        <div class="bg-rose-950/20 border border-rose-500/30 rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div class="neon-border-rose bg-rose-950/25 border border-rose-500/45 rounded-2xl p-5 sm:p-6 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
@@ -332,7 +375,7 @@
         </div>
 
         <!-- Defensive (Blue Team) -->
-        <div class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div class="neon-border-emerald bg-emerald-950/25 border border-emerald-400/45 rounded-2xl p-5 sm:p-6 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -348,6 +391,42 @@
           <div class="mt-4 bg-slate-950/80 border border-emerald-500/20 rounded-xl p-3.5">
             <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">Secure Pattern / Mitigation</div>
             <pre class="text-xs text-emerald-200 overflow-x-auto custom-scroll"><code id="lessonDefensiveCode"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.5 Interactive Attack-vs-Defense Simulator -->
+      <div class="bg-slate-900/90 border border-indigo-500/30 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">Interactive Lab: Attack vs Defense Simulator</h3>
+              <p class="text-xs text-slate-400">Test a normal input vs an attack payload to see how vulnerable vs secure code reacts</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="simPresetNormal" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-colors">Normal Input</button>
+            <button id="simPresetAttack" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 border border-rose-500/40 text-xs text-rose-300 transition-colors">Attack Payload</button>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
+          <input id="simInputBox" type="text" placeholder="Type any test input or payload..."
+            class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-100 focus:outline-none focus:border-indigo-500" />
+          <button id="simRunBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white transition-colors shrink-0">
+            Run Simulation
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-rose-950/20 border border-rose-500/30 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400 mb-1">Unprotected Code Result</div>
+            <div id="simVulnOut" class="text-xs font-mono text-rose-200 whitespace-pre-wrap break-words">Click "Run Simulation" to test...</div>
+          </div>
+          <div class="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Protected Code Result</div>
+            <div id="simSafeOut" class="text-xs font-mono text-emerald-200 whitespace-pre-wrap break-words">Click "Run Simulation" to test...</div>
           </div>
         </div>
       </div>
@@ -931,7 +1010,7 @@
 
           return `
             <div onclick="openTopic(${topic.id})" role="button" tabindex="0"
-              class="cursor-pointer group bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/60 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/5">
+              class="neon-card cursor-pointer group bg-slate-900/80 hover:bg-slate-900/95 border border-cyan-500/20 hover:border-cyan-400/70 rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3.5">
                   <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${topic.color} flex items-center justify-center shadow-md shrink-0">
@@ -1079,6 +1158,8 @@
 
       // Quiz render
       renderQuiz(content.quiz);
+      document.getElementById("simInputBox").value = getSimPresets(topic, subtopic).normal;
+      runSimulation();
 
       updateLessonActionButtons();
 
@@ -1278,7 +1359,124 @@
       const key = `${topic.id}::${topic.subtopics[state.currentSubtopicIdx]}`;
       state.completed[key] = !state.completed[key];
       saveState();
-      updateOverallProgress();
+      
+    let topicViewMode = "grid";
+    function setTopicViewMode(mode) {
+      topicViewMode = mode;
+      const gBtn = document.getElementById("topicModeGridBtn");
+      const mBtn = document.getElementById("topicModeMapBtn");
+      const grid = document.getElementById("subtopicsGrid");
+      const mapWrap = document.getElementById("topicMindmapWrap");
+      if (mode === "mindmap") {
+        mBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors";
+        gBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors";
+        grid.classList.add("hidden");
+        mapWrap.classList.remove("hidden");
+        const topic = CURRICULUM.find(t => t.id === state.currentTopicId);
+        if (topic) renderTopicMindmap(topic);
+      } else {
+        gBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition-colors";
+        mBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors";
+        mapWrap.classList.add("hidden");
+        grid.classList.remove("hidden");
+      }
+    }
+
+    function renderTopicMindmap(topic) {
+      const items = topic.subtopics;
+      const cols = 2;
+      const rows = Math.ceil(items.length / cols);
+      const height = Math.max(360, rows * 48 + 80);
+      const centerX = 420;
+      const centerY = height / 2;
+      let lines = "";
+      let nodes = "";
+
+      items.forEach((sub, idx) => {
+        const isLeft = idx < Math.ceil(items.length / 2);
+        const colIdx = isLeft ? idx : idx - Math.ceil(items.length / 2);
+        const colCount = isLeft ? Math.ceil(items.length / 2) : items.length - Math.ceil(items.length / 2);
+        const yStep = (height - 60) / Math.max(colCount, 1);
+        const ny = 35 + colIdx * yStep + yStep / 2;
+        const nx = isLeft ? 130 : 710;
+        const ctrlX = isLeft ? 280 : 560;
+        const isDone = !!state.completed[`${topic.id}::${sub}`];
+        const stroke = isDone ? "#10b981" : "#6366f1";
+        const fill = isDone ? "#022c22" : "#0f172a";
+
+        lines += `<path d="M ${centerX} ${centerY} C ${ctrlX} ${centerY}, ${ctrlX} ${ny}, ${nx} ${ny}" fill="none" stroke="${stroke}" stroke-opacity="0.45" stroke-width="1.5"/>`;
+        nodes += `
+          <g onclick="openLesson(${topic.id}, ${idx})" style="cursor:pointer">
+            <rect x="${nx - 115}" y="${ny - 16}" width="230" height="32" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
+            <text x="${nx}" y="${ny + 4}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="Inter, sans-serif">${escapeHtml(sub.slice(0, 28))}</text>
+          </g>
+        `;
+      });
+
+      const svg = `
+        <svg viewBox="0 0 840 ${height}" class="w-full min-w-[680px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+          ${lines}
+          ${nodes}
+          <rect x="${centerX - 105}" y="${centerY - 30}" width="210" height="60" rx="14" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+          <text x="${centerX}" y="${centerY - 4}" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="700" font-family="Inter, sans-serif">TOPIC ${String(topic.id).padStart(2, '0')}</text>
+          <text x="${centerX}" y="${centerY + 14}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Inter, sans-serif">${escapeHtml(topic.title.slice(0, 24))}</text>
+        </svg>
+      `;
+      document.getElementById("topicMindmapSvg").innerHTML = svg;
+    }
+
+    document.getElementById("topicModeGridBtn").addEventListener("click", () => setTopicViewMode("grid"));
+    document.getElementById("topicModeMapBtn").addEventListener("click", () => setTopicViewMode("mindmap"));
+
+    function getSimPresets(topic, subtopic) {
+      const s = subtopic.toLowerCase();
+      if (s.includes("sql")) return { normal: "arun@example.com", attack: "admin' OR '1'='1' --" };
+      if (s.includes("xss") || s.includes("html") || s.includes("dom")) return { normal: "Hello Arun", attack: "<script>stealCookie()<\/script>" };
+      if (s.includes("buffer") || s.includes("overflow") || s.includes("memory")) return { normal: "Arun", attack: "AAAAAAAAAAAAAAAAAAAAAAAAAAAA" };
+      if (s.includes("path") || s.includes("file")) return { normal: "notes.txt", attack: "../../../../etc/passwd" };
+      if (s.includes("command") || s.includes("shell")) return { normal: "report.pdf", attack: "report.pdf; cat /etc/shadow" };
+      return { normal: "valid_user_42", attack: "'; DROP TABLE users; -- <script>alert_xss()" };
+    }
+
+    function runSimulation() {
+      const topic = CURRICULUM.find(t => t.id === state.currentTopicId);
+      if (!topic || state.currentSubtopicIdx === null) return;
+      const subtopic = topic.subtopics[state.currentSubtopicIdx];
+      const val = document.getElementById("simInputBox").value;
+      const isSuspicious = /('|--|;|<script|\.\.\/|AAAA{6,}|OR\s+1=1)/i.test(val) || val.length > 20;
+
+      if (!val.trim()) {
+        document.getElementById("simVulnOut").textContent = "Warning: Empty input passed unchecked -> undefined/null crash!";
+        document.getElementById("simSafeOut").textContent = "Blocked: Input validation rejected empty value cleanly (400 Bad Request).";
+        return;
+      }
+
+      if (isSuspicious) {
+        document.getElementById("simVulnOut").textContent = `EXPLOITED [${subtopic}]: Unchecked input "${val.slice(0, 40)}" altered execution flow / leaked data!`;
+        document.getElementById("simSafeOut").textContent = `DEFENDED [${subtopic}]: Security gate neutralized "${val.slice(0, 40)}" via strict validation & parameterization.`;
+      } else {
+        document.getElementById("simVulnOut").textContent = `OK (by luck): "${val}" processed, but code remains vulnerable to crafted payloads.`;
+        document.getElementById("simSafeOut").textContent = `VERIFIED SAFE: "${val}" passed schema & bounds checks and executed securely.`;
+      }
+    }
+
+    document.getElementById("simPresetNormal").addEventListener("click", () => {
+      const topic = CURRICULUM.find(t => t.id === state.currentTopicId);
+      const subtopic = topic.subtopics[state.currentSubtopicIdx];
+      document.getElementById("simInputBox").value = getSimPresets(topic, subtopic).normal;
+      runSimulation();
+    });
+
+    document.getElementById("simPresetAttack").addEventListener("click", () => {
+      const topic = CURRICULUM.find(t => t.id === state.currentTopicId);
+      const subtopic = topic.subtopics[state.currentSubtopicIdx];
+      document.getElementById("simInputBox").value = getSimPresets(topic, subtopic).attack;
+      runSimulation();
+    });
+
+    document.getElementById("simRunBtn").addEventListener("click", runSimulation);
+
+    updateOverallProgress();
       updateLessonActionButtons();
     });
 
